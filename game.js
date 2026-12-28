@@ -110,8 +110,8 @@ function boostVoice(clip){
  try{
   if(!voiceBus){
    const shaper=ctx.createWaveShaper()
-   // -4 dB for dialogue, with soft limiting on louder peaks.
-   const voiceGain=0.631
+   // -16 dB for dialogue, with soft limiting on louder peaks.
+   const voiceGain=0.158
    shaper.curve=Float32Array.from({length:4097},(_,i)=>{
     const x=(i-2048)/2048*voiceGain,a=Math.abs(x)
     return a<=.65?x:Math.sign(x)*(.65+.31*Math.tanh((a-.65)/.31))
